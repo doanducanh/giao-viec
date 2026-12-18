@@ -30,6 +30,10 @@ Ngay khi bắt đầu skill, trước khi đọc code, Claude tạo branch mới
 - **Chỉ ra hướng sửa cụ thể**: sửa file nào, hàm nào, đổi gì, kèm đoạn code mẫu ngắn nếu giúp agent làm đúng. Chọn cách gọn nhất mà đúng (người review thường cắt PR về mức tối thiểu).
 - **Ghi rõ phạm vi**: làm gì, không làm gì, luồng nào phải giữ nguyên.
 - **Test phải chạy được**: lệnh cụ thể, dữ liệu cụ thể, kết quả mong đợi cụ thể (trước sửa ra gì, sau sửa ra gì).
+- **Lệnh phpcs phải chạy được** (repo có `phpcs.xml` hoặc script `phpcs` trong `composer.json`):
+  - Ghi lệnh chạy trên đúng các file PHP sẽ sửa: `<phpcs> --standard=phpcs.xml <file1> <file2>`. Không dùng `composer phpcs` vì nó quét cả repo, lẫn lỗi có sẵn.
+  - `<phpcs>` là file chạy được đầu tiên trong: `vendor/bin/phpcs` của repo, `phpcs` trong PATH, `$HOME/.composer/vendor/bin/phpcs` (ghi đường dẫn tuyệt đối). `phpcbf` lấy cùng chỗ.
+  - Claude chạy thử lệnh trên các file đó trước khi in prompt. Lệnh lỗi (ví dụ thiếu sniff, thiếu standard) thì ghi nguyên văn lỗi vào prompt và dặn agent: không sửa môi trường, ghi vào báo cáo là chưa chạy được.
 - **Viết tiếng Việt**, câu ngắn, mỗi câu một ý. Tên hàm, biến, lệnh giữ nguyên trong backtick.
 - **Agent chỉ làm việc**: sửa code, viết test, chạy kiểm tra. Branch (tạo trước khi giao), commit, push, PR (sau khi review) do Claude làm, nên prompt không giao những việc này và cấm agent tự làm.
 - **Không ghi cứng đường dẫn máy** trong skill này. Khi in prompt, thay `<skills>` bằng đường dẫn tuyệt đối tới thư mục skill trên máy đang chạy (`$HOME/.claude/skills`, lấy `$HOME` bằng `echo $HOME`), vì agent có thể không hiểu `~`. Skill nào không có trong thư mục đó thì bỏ dòng tương ứng.
@@ -79,7 +83,10 @@ Ngay khi bắt đầu skill, trước khi đọc code, Claude tạo branch mới
 ## Kiểm tra
 - Test tự động: <lệnh, file test cần thêm/sửa, ca test>.
 - Test tay/WP-CLI: <thao tác → kết quả mong đợi> cho từng ca, gồm cả ca phải giữ nguyên.
-- Lint: <composer phpcs, composer phpstan...>.
+- phpcs: chạy trên các file PHP đã sửa:
+  <phpcs> --standard=phpcs.xml <các file đã sửa>
+  Có lỗi tự sửa được thì chạy `<phpcbf> --standard=phpcs.xml <các file đã sửa>`, rồi chạy lại phpcs. Chỉ sửa lỗi ở những dòng mình thay đổi; lỗi có sẵn thì ghi vào báo cáo.
+- Lint khác: <composer phpstan, ...>.
 
 ## Bàn giao
 - Chỉ sửa code và chạy kiểm tra trên branch đang checkout. Không dùng git để thay đổi gì: không tạo/đổi branch, không commit, không push, không stash, không tạo PR. Chỉ được đọc (git status, git diff, git log).
