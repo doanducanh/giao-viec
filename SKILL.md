@@ -91,6 +91,6 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 
 ## Bàn giao
 - Chỉ sửa code và chạy kiểm tra trên branch đang checkout. Không dùng git để thay đổi gì: không tạo/đổi branch, không commit, không push, không stash, không tạo PR. Chỉ được đọc (git status, git diff, git log).
-- Giữ nguyên `giao-viec.md` và `review.md`. Không để lại file tạm khác.
+- Giữ nguyên `giao-viec.md`, `review.md`, `review-giao-viec.md`. Không để lại file tạm khác.
 - Khi xong, báo cáo: các file đã sửa và lý do, kết quả từng ca kiểm tra (đã chạy thật hay chưa), điểm còn chưa chắc.
 ```
