@@ -21,6 +21,7 @@ Agent **chỉ có repo và file này**: không đọc được Asana, Slack, Git
    - Đọc code liên quan, ghi `file:dòng` thật.
    - Với lỗi chưa xác minh trong cuộc trò chuyện: tái hiện nhanh (WP-CLI, script trong scratchpad) để chắc lỗi còn và đúng gốc lỗi. Dọn dữ liệu tạm sau khi chạy.
    - Chạy thử lệnh phpcs (xem Quy tắc).
+   - Có `plan.md` ở gốc repo (skill `len-ke-hoach` tạo): đọc và dùng làm nguồn cho các bước, phạm vi, ca kiểm tra. Trong `giao-viec.md` trỏ tới `plan.md`, không chép lại; chỉ ghi thêm những gì plan chưa có (môi trường, lệnh phpcs, phần Bàn giao).
    - Thiếu thông tin quyết định phạm vi (ví dụ: sửa cả trường hợp X không?): hỏi người dùng một lần.
 3. **Ghi `giao-viec.md`** theo khung bên dưới.
 4. **Báo người dùng** ngắn gọn:
@@ -56,6 +57,7 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 - Branch: `<fix|feature>/<tên>` đã được tạo sẵn và đang checkout. Làm việc trên branch này.
 - Môi trường: <site local, URL admin, có WP-CLI không, PHP/WP version>.
 - Đọc trước: AGENTS.md (hoặc CLAUDE.md) trong repo để biết quy chuẩn code, lệnh test, lint.
+- (Chỉ khi có plan.md) Làm theo các bước trong `plan.md` ở gốc repo, đúng thứ tự, tick checklist khi xong từng bước. `plan.md` và file này khác nhau thì theo file này; riêng git (branch, commit) luôn theo mục Bàn giao, không theo plan.
 
 ## Skill dùng khi làm
 Đọc file và làm theo hướng dẫn trong đó:
