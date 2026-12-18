@@ -5,7 +5,9 @@ description: Soạn một prompt giao việc bằng text thuần (không link) c
 
 # Giao việc
 
-Đầu vào: một task (link Asana, mô tả, hoặc lỗi vừa xác minh trong cuộc trò chuyện). Đầu ra: **một prompt text thuần**, in trong một khối ```` ```text ```` để người dùng copy cho AI agent khác.
+Đầu vào: một task (link Asana, mô tả, hoặc lỗi vừa xác minh trong cuộc trò chuyện). Đầu ra: **một prompt text thuần**, in trong một khối ```` ```text ```` để người dùng copy cho AI agent khác, và lưu nguyên văn vào file `giao-viec.md` ở gốc repo.
+
+Sau khi agent làm xong, dùng skill `review-giao-viec` để review và giao sửa tiếp.
 
 Agent nhận prompt **không có quyền đọc Asana, Slack, GitHub hay cuộc trò chuyện này**. Nó chỉ có repo và prompt. Mọi thứ cần biết phải nằm trong prompt.
 
@@ -38,6 +40,7 @@ Ngay khi bắt đầu skill, trước khi đọc code, Claude tạo branch mới
 - **Agent chỉ làm việc**: sửa code, viết test, chạy kiểm tra. Branch (tạo trước khi giao), commit, push, PR (sau khi review) do Claude làm, nên prompt không giao những việc này và cấm agent tự làm.
 - **Không ghi cứng đường dẫn máy** trong skill này. Khi in prompt, thay `<skills>` bằng đường dẫn tuyệt đối tới thư mục skill trên máy đang chạy (`$HOME/.claude/skills`, lấy `$HOME` bằng `echo $HOME`), vì agent có thể không hiểu `~`. Skill nào không có trong thư mục đó thì bỏ dòng tương ứng.
 - **Không tự gửi prompt đi đâu, không tạo session/agent.** Chỉ in ra cho người dùng.
+- **Lưu prompt vào `giao-viec.md`** ở gốc repo (ghi đè nếu đã có), đúng nội dung đã in. File này là yêu cầu gốc để skill `review-giao-viec` đối chiếu và để prompt sửa sau chỉ cần trỏ tới. Không commit file này.
 - Thiếu thông tin quyết định phạm vi (ví dụ: sửa cả trường hợp X không?) thì hỏi người dùng một lần trước khi viết.
 
 ## Khung prompt
@@ -97,4 +100,4 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 
 ## Sau khi in prompt
 
-Nói ngắn gọn 1–2 câu: đã xác minh những gì, điểm nào trong prompt còn "chưa kiểm tra".
+Nói ngắn gọn 1–2 câu: đã xác minh những gì, điểm nào trong prompt còn "chưa kiểm tra". Nhắc đã lưu prompt vào `giao-viec.md`.
