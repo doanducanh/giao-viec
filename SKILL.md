@@ -33,11 +33,13 @@ Agent **chỉ có repo và file này**: không đọc được Asana, Slack, Git
 
 - **Không có link** (Asana, Slack, forum, PR). Chép nội dung cần thiết thành text. Ngoại lệ: đường dẫn file skill.
 - **Không đoán.** Chỗ nào chưa chắc thì ghi "chưa kiểm tra".
-- **Hướng sửa cụ thể:** file nào, hàm nào, đổi gì, kèm code mẫu ngắn nếu giúp agent làm đúng. Chọn cách gọn nhất mà đúng (người review thường cắt PR về mức tối thiểu).
-- **Phạm vi rõ:** làm gì, không làm gì, luồng nào phải giữ nguyên.
+- **Không chỉ cách sửa.** Nêu gốc lỗi, cách tái hiện, yêu cầu đạt được và ràng buộc; cách sửa để agent tự chọn. Không ghi code mẫu, không gợi ý sửa hàm nào thành gì.
+  - Ngoại lệ: cách làm đã được người dùng hoặc người review chốt (kể cả trong `plan.md`) thì ghi vào "Ràng buộc" như yêu cầu bắt buộc, kèm ai chốt.
+- **Yêu cầu đạt được phải kiểm chứng được:** ghi theo hành vi (trong tình huống nào, kết quả phải là gì), không ghi theo code.
+- **Ràng buộc chặt:** ghi đủ luồng phải giữ nguyên và việc không làm. Bẫy đã biết (cách sửa dễ nghĩ tới nhưng làm hỏng chỗ khác) thì ghi thành kết quả phải giữ, và có ca kiểm tra cho nó.
 - **Test chạy được:** lệnh, dữ liệu, kết quả mong đợi cụ thể (trước sửa ra gì, sau sửa ra gì).
 - **phpcs** (repo có `phpcs.xml` hoặc script `phpcs` trong `composer.json`):
-  - Lệnh chạy trên đúng các file PHP sẽ sửa: `<phpcs> --standard=phpcs.xml <file1> <file2>`. Không dùng `composer phpcs` vì nó quét cả repo, lẫn lỗi có sẵn.
+  - Lệnh chạy trên đúng các file PHP agent đã sửa: `<phpcs> --standard=phpcs.xml <file1> <file2>`. Claude chạy thử trên các file có gốc lỗi. Không dùng `composer phpcs` vì nó quét cả repo, lẫn lỗi có sẵn.
   - `<phpcs>` là file chạy được đầu tiên trong: `vendor/bin/phpcs` của repo, `phpcs` trong PATH, `$HOME/.composer/vendor/bin/phpcs`. `phpcbf` lấy cùng chỗ.
   - Lệnh chạy thử bị lỗi (thiếu sniff, thiếu standard): chép nguyên văn lỗi vào file, dặn agent không sửa môi trường, ghi vào báo cáo là chưa chạy được.
 - **Đường dẫn tuyệt đối**, không dùng `~` (agent có thể không hiểu). `<skills>` = `$HOME/.claude/skills` (lấy `$HOME` bằng `echo $HOME`). Skill nào không có trên máy thì bỏ dòng đó.
@@ -65,7 +67,7 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 - <skills>/giai-thich/SKILL.md: cách đọc và hiểu một luồng code theo đúng thứ tự chạy. Dùng khi cần hiểu code trước khi sửa.
 - <skills>/code-review/SKILL.md: tự review các file đã sửa (chưa commit) trước khi báo cáo, sửa lỗi tìm thấy. Kết quả ghi vào `review.md`.
 
-## Vấn đề / Yêu cầu
+## Vấn đề
 <Mô tả cho người chưa biết gì: tính năng là gì, người dùng gặp gì, mong muốn gì.>
 
 ## Cách tái hiện
@@ -73,20 +75,23 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 - Kết quả hiện tại: ...
 - Kết quả đúng: ...
 
-## Gốc lỗi / Chỗ cần sửa
+## Gốc lỗi (với tính năng mới: Code liên quan)
 - `<file:dòng>` `<Class::method()>`: <vì sao sai, giải thích luồng chạy>.
 
-## Cách sửa
-1. <Thay đổi cụ thể ở file/hàm nào>
-   <code mẫu nếu cần>
+## Yêu cầu đạt được
+1. <Trong tình huống nào → kết quả phải là gì>
 
-## Phạm vi
-- Làm: ...
-- Không làm: ... (lỗi khác phát hiện thì ghi vào báo cáo, không sửa)
-- Phải giữ nguyên: ...
+## Ràng buộc
+- Phải giữ nguyên: <hành vi đang đúng, kể cả chỗ dễ bị hỏng khi sửa>.
+- Không làm: <ngoài phạm vi>. Lỗi khác phát hiện thì ghi vào báo cáo, không sửa.
+- Không refactor, không đổi tên, không thêm dữ liệu mới vào DB nếu không bắt buộc.
+- (Chỉ khi có) Cách làm đã chốt: <cách làm, ai chốt>.
+
+## Chọn cách sửa
+Tự chọn cách sửa. Trước khi viết code, so sánh ít nhất 2 cách, chọn cách ít thay đổi nhất mà vẫn đạt đủ yêu cầu và ràng buộc. Đọc những chỗ khác đang dùng hàm định sửa để biết có ảnh hưởng gì không. Nếu thấy gốc lỗi ghi ở trên chưa đúng thì nói rõ trong báo cáo, kèm bằng chứng.
 
 ## Kiểm tra
-- Test tự động: <lệnh, file test cần thêm/sửa, ca test>.
+- Test tự động: <lệnh chạy, file test nên thêm vào>. Viết test cho từng yêu cầu và cho chỗ dễ hỏng trong ràng buộc.
 - Test tay/WP-CLI: <thao tác → kết quả mong đợi> cho từng ca, gồm cả ca phải giữ nguyên.
 - phpcs trên các file PHP đã sửa: `<phpcs> --standard=phpcs.xml <các file>`. Lỗi tự sửa được thì chạy `<phpcbf> --standard=phpcs.xml <các file>` rồi chạy lại phpcs. Chỉ sửa lỗi ở dòng mình thay đổi; lỗi có sẵn thì ghi vào báo cáo.
 - Lint khác: <composer phpstan, ...>.
@@ -94,5 +99,5 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 ## Bàn giao
 - Chỉ sửa code và chạy kiểm tra trên branch đang checkout. Không dùng git để thay đổi gì: không tạo/đổi branch, không commit, không push, không stash, không tạo PR. Chỉ được đọc (git status, git diff, git log).
 - Giữ nguyên `giao-viec.md`, `review.md`, `review-giao-viec.md`. Không để lại file tạm khác.
-- Khi xong, báo cáo: các file đã sửa và lý do, kết quả từng ca kiểm tra (đã chạy thật hay chưa), điểm còn chưa chắc.
+- Khi xong, báo cáo: cách sửa đã chọn và vì sao (so với cách nào), các file đã sửa, kết quả từng ca kiểm tra (đã chạy thật hay chưa), điểm còn chưa chắc.
 ```
