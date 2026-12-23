@@ -63,9 +63,9 @@ Bỏ mục không áp dụng (ví dụ "Cách tái hiện" với tính năng m�
 
 ## Skill dùng khi làm
 Đọc file và làm theo hướng dẫn trong đó:
-- <skills>/coding-conventions/SKILL.md: quy chuẩn code PHP. Bắt buộc theo khi viết hoặc sửa PHP.
+- <skills>/coding-conventions/SKILL.md: quy chuẩn code PHP. Bắt buộc theo khi viết hoặc sửa PHP, và kiểm tra lại trước khi code review (xem mục Kiểm tra).
 - <skills>/giai-thich/SKILL.md: cách đọc và hiểu một luồng code theo đúng thứ tự chạy. Dùng khi cần hiểu code trước khi sửa.
-- <skills>/code-review/SKILL.md: tự review các file đã sửa (chưa commit) trước khi báo cáo, sửa lỗi tìm thấy. Kết quả ghi vào `review.md`.
+- <skills>/code-review/SKILL.md: chỉ dùng sau khi đã kiểm tra coding conventions xong. Tự review các file đã sửa (chưa commit) trước khi báo cáo, sửa lỗi tìm thấy. Kết quả ghi vào `review.md`.
 
 ## Vấn đề
 <Mô tả cho người chưa biết gì: tính năng là gì, người dùng gặp gì, mong muốn gì.>
@@ -95,9 +95,14 @@ Tự chọn cách sửa. Trước khi viết code, so sánh ít nhất 2 cách, 
 - Test tay/WP-CLI: <thao tác → kết quả mong đợi> cho từng ca, gồm cả ca phải giữ nguyên.
 - phpcs trên các file PHP đã sửa: `<phpcs> --standard=phpcs.xml <các file>`. Lỗi tự sửa được thì chạy `<phpcbf> --standard=phpcs.xml <các file>` rồi chạy lại phpcs. Chỉ sửa lỗi ở dòng mình thay đổi; lỗi có sẵn thì ghi vào báo cáo.
 - Lint khác: <composer phpstan, ...>.
+- Thứ tự bắt buộc sau khi viết xong code và test:
+  1. Kiểm tra coding conventions: đọc lại `git diff` và các file mới, đối chiếu từng dòng PHP mình đã thêm hoặc sửa (cả file test) với skill coding-conventions. Sửa hết chỗ sai format, rồi chạy phpcs nếu repo có. Không format lại dòng có sẵn mà mình không sửa.
+  2. Chạy lại test.
+  3. Code review theo skill code-review.
+  4. Nếu code review làm thay đổi code: lặp lại bước 1 và 2 cho phần vừa sửa.
 
 ## Bàn giao
 - Chỉ sửa code và chạy kiểm tra trên branch đang checkout. Không dùng git để thay đổi gì: không tạo/đổi branch, không commit, không push, không stash, không tạo PR. Chỉ được đọc (git status, git diff, git log).
 - Giữ nguyên `giao-viec.md`, `review.md`, `review-giao-viec.md`. Không để lại file tạm khác.
-- Khi xong, báo cáo: cách sửa đã chọn và vì sao (so với cách nào), các file đã sửa, kết quả từng ca kiểm tra (đã chạy thật hay chưa), điểm còn chưa chắc.
+- Khi xong, báo cáo: cách sửa đã chọn và vì sao (so với cách nào), các file đã sửa, kết quả kiểm tra coding conventions (đã sửa những gì), kết quả từng ca kiểm tra (đã chạy thật hay chưa), điểm còn chưa chắc.
 ```
